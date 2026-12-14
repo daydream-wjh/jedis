@@ -1,5 +1,7 @@
 # jedis
 
+[![访客统计](https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.jedis&left_text=Visitors&logo=github)](#访客统计)
+
 > Jedis 练手工程：Maven + JUnit 5，用一条测试演示连上 Redis 并操作 Hash 类型
 
 ## 项目简介
@@ -183,3 +185,14 @@ jedis/
 - **`.idea/` 已入库**：`.gitignore` 忽略了 `.idea/modules.xml`、`.idea/compiler.xml`、`*.iml`，但 `misc.xml`、`vcs.xml`、`inspectionProfiles/Project_Default.xml` 仍被提交，且 `misc.xml` 里的 JDK_22 与 pom 的 11 冲突。建议整个 `.idea/` 都忽略。
 - **工程名与依赖名撞车**：`artifactId` 就叫 `jedis`，和依赖 `redis.clients:jedis` 同名，命令行/日志里排查依赖冲突时容易看混，改成 `jedis-demo` 之类更清楚。
 - **没有测试隔离**：测试直接往 `user:1` 写数据且不清理（没有 `@AfterEach` 里的 `del`），重复跑不会失败（Hash 覆盖写），但会在 Redis 里留下脏 key；换成 List/ZSet 的练习就会因为重复 push 导致断言不稳。建议每个测试用独立 key 前缀，或在 `tearDown` 里 `jedis.del(...)`。
+
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
